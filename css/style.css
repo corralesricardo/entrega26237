@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap');
+
+* {
+   box-sizing: border-box;
+   padding: 0;
+   margin: 0;
+}
+
+
+/*example uso de libreria rokkit
+ .rokkitt-fuente {
+  font-family: "Rokkitt", serif;
+  font-optical-sizing: auto;
+  font-weight: 250;/* Use a value from 100 to 900 
+  font-style: normal;
+} */
+
+:root {/* Variables */
+   
+   --color-primary: rgb(46, 46, 51);/* rgba(10, 108, 150, 0.877) */
+   --color-secondary: rgba(176, 120, 23, 0.815);
+   --color-third: rgba(167, 125, 51, 0.815);
+   --color-hover: rgb(17, 172, 211);
+   --color-text: rgb(241, 233, 230);
+   --color-text-background: rgb(232, 190, 22);/* color letra arriba del fondo */
+
+   /* --font-main: Verdana, Geneva, Tahoma, sans-serif; */
+   --family-font: "Rokkitt", serif;
+
+}
+
+html {
+   font-size: 16px;
+   font-family: var(--family-font);
+}
+
+header {
+    background-color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    position: sticky;/*  */
+    top: 0;/*  */
+    z-index: 1000;/*num alto para que este visible*/
+
+   .logo {
+      width: 8rem;
+      height: auto;
+      margin: 0rem 0;
+   }
+
+   .menu {
+       
+        /* border: 5px solid;  */ /* uso para test,tver tamaño del box */
+  
+      .menu-principal {
+         list-style: none;
+         display: flex;
+         gap: 3rem;     
+
+         li {
+            button,a {
+               border: 2px solid var(--color-primary);
+               padding: 0.5rem 2rem;
+               border-radius: .75rem;/* redondea las esquinas */
+               color: var(--color-primary);
+               background-color: var(--color-secondary);
+               cursor: pointer;
+               text-decoration: none;
+               transition: transform 0.8s ease; 
+
+               &:hover {
+                color: var(--color-secondary);/* var(--color-secondary) */
+                background-color: var(--color-primary); 
+                border-color: var(--color-secondary);                
+                } 
+            }
+
+            &:hover {
+            /* padding: 0rem 1rem; */
+            /*color: rgb(248, 251, 249);no sirve gana el color a{ */
+            /*background-color: rgb(250, 246, 246);no sirve gana el color a{ Y SE SUPERPONE */
+            /* border-color: var(--color-secondary);  */
+            transform: scale(1.33);/* incremento del boton(contedor li) */
+            } 
+            
+
+         }
+
+         /*li:last-child a{ aplica al icono carrito*/
+         .shopping-cart a {
+            padding: 2.5 rem;
+            border-radius: 50%;
+            position: relative;
+
+            .count{
+               color: black;
+               position: absolute;
+            }
+         }
+      
+      }
+   }
+
+   h1 {
+      text-align: center;
+   }
+}
+
+
+/*--------------------------------  */
+.container-main {
+   height: 800px;
+   /*border: 5px solid; elimino el borde blanco de la imagen*/
+   background-color: var(--color-primary); 
+   background-image: url("../assets/img/background.jpg");
+   background-size: cover;
+   background-repeat: no-repeat;
+   
+
+   .description {
+      /* border: 5px solid black; */
+      width: 90vw;
+      padding: 0.5rem;
+  
+      h1 {color: var(--color-text-background);
+         text-align: center;  /* para que este centrado el titulo*/  
+         font-size: clamp(2rem, -1.455rem + 7.27vw, 2rem);/* 1.5rem; */ /*--CLAMP---*/
+      }
+
+      div,p { /* label,button,fieldset,form,div,p { */
+         color:var(--color-text-background);            
+         margin-top: 1rem;
+         margin-top: 2rem;
+         font-weight: 400;
+         letter-spacing: 0.2rem;
+         text-shadow: 3px 2px 4px rgb(3, 111, 88);
+      
+      }
+
+      input {
+         background-color: var(--color-secondary); 
+      }
+      
+      button {
+            width: 7vw;
+            height: 4vw;
+            padding: 0.1rem;            
+            background-color: var(--color-secondary);
+
+            &:hover {
+            transform: scale(1.15);
+            box-shadow: 4px 4px 30px var(--color-secondary);
+            } 
+         }
+      
+
+
+
+   }
+}
+/*--------------------------------------------  */
+
+/*####################################  */
+/* .aside {
+   width: 150px;
+   border: 1px solid;
+
+   .menu-categorias {
+      list-style: none;
+
+      li {
+         padding: 5px 10PX;
+         border: 1px solid;
+         border-radius: 15px;
+         text-align: center;
+      }
+   }
+} */
+
+/*####################################  */
+
+   h2,
+   h3 {
+      color: var(--color-secondary);
+      padding: 1.5rem 0 0;
+   }
+
+.container-product {
+   /* margin: 2rem auto; */
+   width: 100%;
+   text-align: center;
+   background-color: var(--color-primary);
+   color: var(--color-primary);
+
+
+   .product-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      transition: 0.8s ease transform box-shadow;
+
+/*       .description {
+         padding: 5665rem;
+      } */
+
+      .product-card {
+         border: 1px solid;
+         border-radius: 10px;
+         width: 300px;
+         /* height: 500px; */
+         overflow: hidden;
+         background-color: var(--color-secondary);       
+
+         .product-img {
+            height: 300px;
+            object-fit: cover;
+         }
+
+         .product-content {
+            text-align: left;
+            padding: 0.5rem 1rem 1rem;
+
+            .product-category {
+               background-color: var(--color-third); /*-----*/
+               font-weight: bold;
+               letter-spacing: 2px;
+               padding: .25rem .5rem;
+               border-radius: 0.5rem;
+            }
+
+            .product-title {
+               font-size: 1.25rem;
+               font-weight: bold;
+               margin-top: 0.5rem;
+            }
+
+            .product-description {
+               display: -webkit-box;
+               -webkit-box-orient: vertical;
+               -webkit-line-clamp: 3;
+               line-clamp: 3;
+               overflow: hidden;
+               text-overflow: ellipsis;
+               line-height: 1.7;
+               
+            }
+
+            .product-button {
+               text-align: center;
+               padding: 0.5rem 1rem;
+               border-radius: 1rem;
+               color: var(--color-primary);
+               background-color: var(--color-secondary);
+               border-color: var(--color-primary);
+               margin-top: 0.75rem;
+               cursor: pointer;/* manito cursor*/
+            }
+
+            .product-button:hover{
+            background-color:cyan;
+            }
+            
+         }
+         
+               &:hover {
+                  transform: scale(1.15);
+                  box-shadow: 4px 4px 30px var(--color-secondary);
+               }
+      }
+   }
+}
+
+
+
+
+
+.container-review {
+   /* border: 5px solid; */ /* uso para test,tver tamaño del box */
+   width: 100%;
+   text-align: center;
+   background-color: var(--color-primary);
+
+   .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* repeat(3,1fr);  */
+      gap: 2rem;
+      padding: 1rem 2rem;
+
+      .review-card {
+         border: 1px solid var(--color-primary);
+         border-radius: 10px;
+         padding: 2rem 2rem 5rem;
+         position: relative;
+         background-color: var(--color-secondary);
+         transition: 0.7s ease all; /* aplica a todo */
+
+         p {
+            font-style:oblique;
+            letter-spacing: 2px;
+         }
+
+         span {
+            position:absolute;
+            bottom: 1rem;
+            left: 3rem;
+         }         
+      }
+      .review-card:hover {
+      transform: translateY(-15px);/* se mueve para ariiba 15px */
+      box-shadow: 10px 10px 60px var(--color-secondary);/* sombra al recuadro */
+      }
+   }
+}
+
+.material-symbols-outlined {
+  font-size: 36px;  /* Cambia el tamaño */
+  color: #ff5722;   /* Cambia el color (ej: naranja) */
+}
+
+
+
+/* MODO CLARO,el boton lo actriva */
+body.light-mode {
+   --color-primary: rgb(245, 245, 247);      
+   --color-secondary: rgba(176, 120, 23, 0.9);
+   --color-text: rgb(30, 30, 35);            
+}
+
+/* para que las reseñas (review-card) cambien de color de letra */
+body {
+   background-color: var(--color-primary);
+   color: var(--color-text);
+   transition: background-color 0.77s ease, color 0.25s ease;
+}
+
+@media screen and (max-width: 760px) {
+   header {
+      flex-direction: column;
+
+      .menu .menu-principal {
+         flex-wrap: wrap;
+         justify-content: center;
+      }
+   }
+}
+///////////////////////////////////////
+.product-button-clear {
+  background-color: var(--color-primary);
+  color: var(--color-primary);
+  border: var(--color-primary);
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Efecto al pasar el mouse por encima */
+.product-button-clear:hover {
+  background-color:var(--color-hover);
+}
+
+/* Efecto al hacer clic */
+.product-button-clear:active {
+  transform: scale(1.2);
+}
+//////////////////////////////////////////////
+.shoppingTabla {
+  width: 100%;
+  border-collapse: collapse; /* Une los bordes para que no se vean dobles */
+  margin: 20px 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  text-align: left;
+  box-shadow: 0 2px 8px var(--color-secondary);
+  border-radius: 8px;
+  overflow: hidden; /* Necesario para que el border-radius recorte las esquinas */
+}
+
+/* Encabezado */
+.shoppingTabla thead {
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.shoppingTabla th,
+.shoppingTabla td {   
+  padding: 12px 15px;
+  border: 2px solid var(--color-secondary);/* cuadricula*/
+}
+
+/* Filas del cuerpo */
+.shoppingTabla tbody tr {
+  border-bottom: 1px solid var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+/* alterna el color de las filas */
+.shoppingTabla tbody tr:nth-of-type(even) {
+  background-color: var(--color-secondary);
+}
+
+/* Resaltar fila al pasar el mouse */
+.shoppingTabla tbody tr:hover {
+  background-color: var(--color-hover);
+}
+
+/* Pie de tabla (Total) */
+.shoppingTabla tfoot {
+  background-color: var(--color-primary);
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--color-secondary);
+  border-top: 2px solid var(--color-secondary);
+}
+
+.shoppingTabla tfoot th {
+  text-align: right; /* Alinea el Total a la derecha */
+}
+
+/* Alinear los precios a la derecha y cantidades al centro */
+.shoppingTabla td:first-child,
+.shoppingTabla thead th:first-child {
+  text-align: center;
+}
+
+.shoppingTabla td:last-child,
+.shoppingTabla thead th:last-child {
+  text-align: right;
+}
+//////////////////////////////////////////////
