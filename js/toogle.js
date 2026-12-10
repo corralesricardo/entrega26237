@@ -1,28 +1,35 @@
-  ////// boton toogle cambio modo oscuro/claro /////
-  const btn = document.getElementById('theme-toggle');
-  const imgHeader = document.querySelector('header img');
+////// boton toggle cambio modo oscuro/claro /////
+const btn = document.getElementById('theme-toggle');
+const imgHeader = document.querySelector('header img');
 
-  if (localStorage.getItem('theme') === 'light') {
+// Detecta si estás dentro de la carpeta /pages/ para ajustar la ruta automáticamente
+const rutaBase = window.location.pathname.includes('/pages/') ? '..' : '.';
+
+// verifico que el tema estaba guardado
+if (localStorage.getItem('theme') === 'light') {
     document.body.classList.add('light-mode');
     btn.textContent = 'Modo Oscuro';
+    imgHeader.src = `${rutaBase}/assets/img/minilogoWhite.png`;
+} else {
+    // Asegura que arranque con el logo correcto si está en modo oscuro
+    imgHeader.src = `${rutaBase}/assets/img/minilogoBlack.png`;
+}
 
-    imgHeader.src = '../assets/img/minilogoWhite.png';
-  }
+//  Al hacer clic en el botón, alterna los estilos y el logo
+btn.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
 
-  btn.addEventListener('click', () => {
-    document.body.classList.toggle('light-mode');// togle -> añade la clase si no existía previamente o elimina la clase si existía previamente.
-
-    const isLight = document.body.classList.contains('light-mode');//Con el método .classList.contains() podemos comprobar si existe una clase en un elemento HTML, ya que nos devuelve un  indicandonos si está presente o no
+    const isLight = document.body.classList.contains('light-mode');
     btn.textContent = isLight ? 'Modo Oscuro' : 'Modo Claro';
     
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
     
-    // cambio minilogoBlack   
-    imgHeader.src = '../assets/img/minilogoWhite.png'
-    isLight ? imgHeader.src = '../assets/img/minilogoWhite.png' : imgHeader.src = '../assets/img/minilogoBlack.png';
-
-  });
-///////////////////////
+    // Cambia el logo usando la rutaBase que corresponde a la página actual
+    imgHeader.src = isLight 
+        ? `${rutaBase}/assets/img/minilogoWhite.png` 
+        : `${rutaBase}/assets/img/minilogoBlack.png`;
+});
+//////////////////////////////////////////////////
 
 
 
