@@ -2,15 +2,15 @@ class MiHeader extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
    <header>
-      <a href="../index.html#">
+      <a href="../index.html">
          <img src="../assets/img/minilogoBlack.png" alt="Mini Logo principal" loading="lazy" class="logo"><!--  -->
       </a>
          <nav class="menu"><!--class="menu"  -->             
          <ul class="menu-principal"><!--  -->
             <li><button id="theme-toggle" type="button" style="text-align: left;">Modo Claro</button></li>
             <!--<li><a href="../" class="material-symbols-outlined">home</a></li> -->
-            <li><a href="../">Inicio</a></li>
-            <li><a href="../#productCategory">Categoria de Productos</a></li>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../index.html#productCategory">Categoria de Productos</a></li>
             <li><a href="../#review">Reseña</a></li>
             <li><a href="../pages/contacto.html">Contacto</a></li>
             <li class="shopping-cart">
